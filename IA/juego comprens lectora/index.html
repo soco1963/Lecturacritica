@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Quién Quiere Ser Millonario? — Comprensión Lectora</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Rajdhani:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #FFD700;
+    --gold-dark: #B8860B;
+    --gold-light: #FFF0A0;
+    --blue-deep: #000B2E;
+    --blue-mid: #001A5E;
+    --blue-accent: #0040FF;
+    --blue-glow: #3399FF;
+    --silver: #C0C0C0;
+    --correct: #00E676;
+    --wrong: #FF1744;
+    --literal: #4FC3F7;
+    --inferencial: #FFB74D;
+    --critico: #CE93D8;
+    --bg: #000818;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Rajdhani', sans-serif;
+    background: var(--bg);
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== STARS BACKGROUND ===== */
+  #stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: #fff;
+    animation: twinkle var(--d, 3s) infinite alternate;
+  }
+  @keyframes twinkle { from { opacity: 0.2; } to { opacity: 1; } }
+
+  /* ===== SCREENS ===== */
+  .screen {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .screen.hidden { display: none; }
+
+  /* ===== INTRO SCREEN ===== */
+  #intro .logo {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(22px, 4vw, 48px);
+    font-weight: 900;
+    text-align: center;
+    background: linear-gradient(180deg, #FFF9C4 0%, var(--gold) 40%, #B8860B 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    filter: drop-shadow(0 0 30px rgba(255,215,0,0.6));
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  #intro .subtitle {
+    font-size: clamp(13px, 2vw, 18px);
+    color: var(--silver);
+    text-align: center;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+  #intro .badges {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 40px;
+  }
+  .badge {
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .badge.literal { background: rgba(79,195,247,0.2); border: 1px solid var(--literal); color: var(--literal); }
+  .badge.inferencial { background: rgba(255,183,77,0.2); border: 1px solid var(--inferencial); color: var(--inferencial); }
+  .badge.critico { background: rgba(206,147,216,0.2); border: 1px solid var(--critico); color: var(--critico); }
+
+  /* ===== READING SCREEN ===== */
+  #reading .reading-card {
+    background: linear-gradient(135deg, rgba(0,26,94,0.9), rgba(0,11,46,0.95));
+    border: 1px solid rgba(255,215,0,0.3);
+    border-radius: 20px;
+    max-width: 760px;
+    width: 100%;
+    padding: 36px;
+    box-shadow: 0 0 60px rgba(0,64,255,0.3), inset 0 0 40px rgba(0,26,94,0.5);
+  }
+  .reading-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(14px, 2.5vw, 22px);
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 6px;
+    letter-spacing: 2px;
+  }
+  .reading-author {
+    font-size: 13px;
+    color: var(--silver);
+    text-align: center;
+    margin-bottom: 24px;
+    letter-spacing: 1px;
+  }
+  .reading-text {
+    font-family: 'Open Sans', sans-serif;
+    font-size: clamp(13px, 1.5vw, 15px);
+    line-height: 1.9;
+    color: #E8EAF6;
+    text-align: justify;
+    max-height: 380px;
+    overflow-y: auto;
+    padding-right: 10px;
+  }
+  .reading-text::-webkit-scrollbar { width: 4px; }
+  .reading-text::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); border-radius: 2px; }
+  .reading-text::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 2px; }
+  .reading-tip {
+    margin-top: 20px;
+    padding: 10px 16px;
+    background: rgba(255,215,0,0.08);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    font-size: 13px;
+    color: var(--gold-light);
+  }
+
+  /* ===== GAME SCREEN ===== */
+  #game {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 20px;
+    justify-content: center;
+  }
+  .game-main {
+    flex: 1;
+    max-width: 720px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .game-side {
+    width: 180px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: sticky;
+    top: 20px;
+  }
+
+  /* TOP BAR */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(0,26,94,0.7);
+    border: 1px solid rgba(255,215,0,0.25);
+    border-radius: 12px;
+    padding: 10px 18px;
+  }
+  .question-num {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+  .question-type-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .qt-literal { background: rgba(79,195,247,0.2); color: var(--literal); border: 1px solid var(--literal); }
+  .qt-inferencial { background: rgba(255,183,77,0.2); color: var(--inferencial); border: 1px solid var(--inferencial); }
+  .qt-critico { background: rgba(206,147,216,0.2); color: var(--critico); border: 1px solid var(--critico); }
+
+  /* TIMER */
+  .timer-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .timer-circle {
+    width: 56px;
+    height: 56px;
+    transform: rotate(-90deg);
+  }
+  .timer-bg { fill: none; stroke: rgba(255,255,255,0.1); stroke-width: 5; }
+  .timer-fg { fill: none; stroke: var(--gold); stroke-width: 5; stroke-linecap: round;
+    stroke-dasharray: 151; stroke-dashoffset: 0; transition: stroke-dashoffset 1s linear, stroke 0.3s; }
+  .timer-num {
+    position: absolute;
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .timer-num.urgent { color: var(--wrong); animation: pulse 0.5s infinite alternate; }
+  @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.1); } }
+
+  /* PRIZE */
+  .prize-display {
+    text-align: center;
+  }
+  .prize-label { font-size: 11px; color: var(--silver); letter-spacing: 2px; text-transform: uppercase; }
+  .prize-amount {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(18px, 3vw, 28px);
+    font-weight: 900;
+    background: linear-gradient(180deg, #FFF9C4, var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* QUESTION */
+  .question-card {
+    background: linear-gradient(135deg, rgba(0,26,94,0.85), rgba(0,40,120,0.7));
+    border: 2px solid rgba(255,215,0,0.35);
+    border-radius: 16px;
+    padding: 24px 28px;
+    text-align: center;
+    font-size: clamp(15px, 2vw, 20px);
+    font-weight: 600;
+    line-height: 1.5;
+    color: #fff;
+    box-shadow: 0 0 30px rgba(0,64,255,0.2);
+    min-height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* OPTIONS */
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .option-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, rgba(0,26,94,0.7), rgba(0,11,46,0.8));
+    border: 2px solid rgba(255,215,0,0.3);
+    border-radius: 12px;
+    padding: 14px 18px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(13px, 1.5vw, 16px);
+    font-weight: 600;
+    color: #fff;
+    text-align: left;
+    min-height: 60px;
+  }
+  .option-btn:not(:disabled):hover {
+    background: linear-gradient(135deg, rgba(0,40,140,0.9), rgba(0,26,94,0.9));
+    border-color: var(--gold);
+    box-shadow: 0 0 20px rgba(255,215,0,0.25);
+    transform: translateY(-2px);
+  }
+  .option-btn:disabled { cursor: not-allowed; }
+  .option-btn.selected { border-color: #FFF; background: linear-gradient(135deg, rgba(0,64,200,0.8), rgba(0,26,94,0.9)); }
+  .option-btn.correct { border-color: var(--correct); background: linear-gradient(135deg, rgba(0,200,100,0.25), rgba(0,100,50,0.3)); box-shadow: 0 0 20px rgba(0,230,118,0.3); }
+  .option-btn.wrong { border-color: var(--wrong); background: linear-gradient(135deg, rgba(200,0,50,0.25), rgba(100,0,25,0.3)); box-shadow: 0 0 20px rgba(255,23,68,0.3); }
+  .option-letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    border-radius: 50%;
+    background: rgba(255,215,0,0.15);
+    border: 1px solid rgba(255,215,0,0.4);
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  /* HELPS */
+  .helps-panel {
+    background: rgba(0,11,46,0.8);
+    border: 1px solid rgba(255,215,0,0.2);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .helps-title {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+  .helps-grid {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+  }
+  .help-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    background: rgba(255,215,0,0.1);
+    border: 1px solid rgba(255,215,0,0.35);
+    border-radius: 10px;
+    padding: 10px 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 10px;
+    color: var(--gold);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .help-btn:hover:not(:disabled) {
+    background: rgba(255,215,0,0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255,215,0,0.2);
+  }
+  .help-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    filter: grayscale(0.5);
+  }
+  .help-icon { font-size: 22px; }
+
+  /* PRIZE LADDER */
+  .prize-ladder {
+    background: rgba(0,11,46,0.8);
+    border: 1px solid rgba(255,215,0,0.2);
+    border-radius: 14px;
+    padding: 14px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .ladder-title {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .ladder-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.5);
+    transition: all 0.3s;
+  }
+  .ladder-item.active {
+    background: linear-gradient(90deg, rgba(255,215,0,0.25), transparent);
+    color: var(--gold);
+    font-weight: 700;
+    border-left: 2px solid var(--gold);
+  }
+  .ladder-item.done { color: rgba(255,255,255,0.3); }
+  .ladder-item.milestone {
+    color: rgba(255,215,0,0.6);
+  }
+  .ladder-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+  /* FEEDBACK */
+  .feedback-panel {
+    background: linear-gradient(135deg, rgba(0,20,80,0.9), rgba(0,11,46,0.95));
+    border: 2px solid rgba(255,215,0,0.4);
+    border-radius: 14px;
+    padding: 18px 22px;
+    font-size: 14px;
+    line-height: 1.7;
+    display: none;
+  }
+  .feedback-panel.show { display: block; animation: fadeSlide 0.4s ease; }
+  @keyframes fadeSlide { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .feedback-header { font-family: 'Cinzel', serif; font-size: 16px; margin-bottom: 8px; }
+  .feedback-correct .feedback-header { color: var(--correct); }
+  .feedback-wrong .feedback-header { color: var(--wrong); }
+  .feedback-body { color: #B0BEC5; }
+  .feedback-type-explain {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 8px;
+    font-size: 13px;
+    color: #90A4AE;
+  }
+  .feedback-type-explain strong { color: #E0E0E0; }
+
+  /* HELP MODALS */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.hidden { display: none; }
+  .modal-box {
+    background: linear-gradient(135deg, #001A5E, #000B2E);
+    border: 2px solid var(--gold);
+    border-radius: 20px;
+    padding: 32px;
+    max-width: 480px;
+    width: 100%;
+    box-shadow: 0 0 60px rgba(255,215,0,0.3);
+    animation: modalPop 0.3s ease;
+  }
+  @keyframes modalPop { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .modal-title {
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+    color: var(--gold);
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  .modal-content { color: #B0BEC5; font-size: 15px; line-height: 1.7; }
+  .audience-bar-wrap { margin: 14px 0 6px; }
+  .audience-bar-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+  .audience-letter { font-family: 'Cinzel', serif; color: var(--gold); font-size: 14px; width: 16px; }
+  .audience-bar-track { flex: 1; height: 20px; background: rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden; }
+  .audience-bar-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, #0040FF, #3399FF); display: flex; align-items: center; justify-content: flex-end; padding-right: 6px; font-size: 11px; font-weight: 700; color: #fff; transition: width 1s ease; }
+  .audience-bar-fill.winner { background: linear-gradient(90deg, var(--gold-dark), var(--gold)); }
+
+  /* RESULT SCREEN */
+  #result {
+    text-align: center;
+    gap: 24px;
+  }
+  .result-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(28px, 5vw, 60px);
+    font-weight: 900;
+    background: linear-gradient(180deg, #FFF9C4, var(--gold), #B8860B);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 20px rgba(255,215,0,0.5));
+  }
+  .result-prize {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(22px, 4vw, 48px);
+    color: var(--gold);
+    font-weight: 900;
+  }
+  .result-stats {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .stat-card {
+    background: rgba(0,26,94,0.7);
+    border: 1px solid rgba(255,215,0,0.3);
+    border-radius: 14px;
+    padding: 16px 24px;
+    min-width: 120px;
+  }
+  .stat-num {
+    font-family: 'Cinzel', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+  }
+  .stat-label { font-size: 13px; color: var(--silver); letter-spacing: 1px; text-transform: uppercase; }
+
+  /* BUTTONS */
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold), #FFF0A0, var(--gold));
+    color: #000;
+    font-family: 'Cinzel', serif;
+    font-size: clamp(14px, 2vw, 18px);
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 16px 40px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(255,215,0,0.4);
+    text-transform: uppercase;
+  }
+  .btn-gold:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 8px 30px rgba(255,215,0,0.6);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--silver);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 24px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 1px;
+  }
+  .btn-ghost:hover { border-color: var(--silver); color: #fff; }
+
+  /* FIFTY-FIFTY removed options */
+  .option-btn.eliminated {
+    opacity: 0.15;
+    pointer-events: none;
+    filter: blur(1px);
+  }
+
+  /* LOADING */
+  .loading-ring {
+    width: 48px;
+    height: 48px;
+    border: 4px solid rgba(255,215,0,0.15);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  @media (max-width: 768px) {
+    #game {
+      flex-direction: column;
+      align-items: center;
+    }
+    .game-side {
+      width: 100%;
+      max-width: 480px;
+      flex-direction: row;
+      position: static;
+    }
+    .prize-ladder { display: none; }
+    .options-grid { grid-template-columns: 1fr; }
+    .option-btn { min-height: 52px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Stars -->
+<div id="stars"></div>
+
+<!-- ===== INTRO SCREEN ===== -->
+<div class="screen" id="intro">
+  <div style="max-width:600px;text-align:center;">
+    <div style="font-size:64px;margin-bottom:16px;filter:drop-shadow(0 0 20px rgba(255,215,0,0.7))">💰</div>
+    <div class="logo">¿QUIÉN QUIERE SER<br>MILLONARIO?</div>
+    <div class="subtitle">Comprensión Lectora · Grados 10° y 11°</div>
+    <div class="badges">
+      <span class="badge literal">📌 Literal</span>
+      <span class="badge inferencial">🔍 Inferencial</span>
+      <span class="badge critico">🌐 Crítico-Intertextual</span>
+    </div>
+    <p style="color:#90A4AE;font-size:15px;margin-bottom:32px;line-height:1.8;max-width:460px;margin-left:auto;margin-right:auto;">
+      Lee el texto cuidadosamente y responde <strong style="color:#fff">12 preguntas</strong> antes de que el tiempo se acabe.<br>
+      Tienes <strong style="color:var(--gold)">30 segundos</strong> por pregunta y <strong style="color:var(--gold)">3 ayudas</strong> especiales.
+    </p>
+    <button class="btn-gold" onclick="showReading()">🎬 COMENZAR A JUGAR</button>
+  </div>
+</div>
+
+<!-- ===== READING SCREEN ===== -->
+<div class="screen hidden" id="reading">
+  <div class="reading-card">
+    <div class="reading-title" id="readingTitle">Cargando texto…</div>
+    <div class="reading-author" id="readingAuthor"></div>
+    <div class="reading-text" id="readingText"></div>
+    <div class="reading-tip">💡 <strong>Consejo:</strong> Lee con atención los detalles, el contexto y las ideas del autor. Las preguntas evaluarán distintos niveles de comprensión.</div>
+    <div style="text-align:center;margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn-ghost" onclick="showIntro()">← Volver</button>
+      <button class="btn-gold" onclick="startGame()">✅ ¡LISTO, A JUGAR!</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== GAME SCREEN ===== -->
+<div class="screen hidden" id="game">
+  <div class="game-main">
+    <!-- Top bar -->
+    <div class="top-bar">
+      <div class="question-num" id="questionNum">Pregunta 1 de 12</div>
+      <div class="timer-wrap">
+        <svg class="timer-circle" viewBox="0 0 56 56">
+          <circle class="timer-bg" cx="28" cy="28" r="24"/>
+          <circle class="timer-fg" id="timerArc" cx="28" cy="28" r="24"/>
+        </svg>
+        <div class="timer-num" id="timerNum">30</div>
+      </div>
+      <div class="question-type-badge" id="qtBadge">Literal</div>
+    </div>
+
+    <!-- Prize display -->
+    <div class="prize-display">
+      <div class="prize-label">Premio acumulado</div>
+      <div class="prize-amount" id="prizeDisplay">$1.000</div>
+    </div>
+
+    <!-- Question -->
+    <div class="question-card" id="questionText">Cargando pregunta…</div>
+
+    <!-- Options -->
+    <div class="options-grid" id="optionsGrid"></div>
+
+    <!-- Feedback -->
+    <div class="feedback-panel" id="feedbackPanel">
+      <div class="feedback-header" id="feedbackHeader"></div>
+      <div class="feedback-body" id="feedbackBody"></div>
+      <div class="feedback-type-explain" id="feedbackTypeExplain"></div>
+      <div style="text-align:center;margin-top:16px;">
+        <button class="btn-gold" id="nextBtn" onclick="nextQuestion()" style="font-size:14px;padding:12px 30px;">
+          SIGUIENTE PREGUNTA →
+        </button>
+      </div>
+    </div>
+
+    <!-- Helps -->
+    <div class="helps-panel">
+      <div class="helps-title">⭐ Ayudas Disponibles</div>
+      <div class="helps-grid">
+        <button class="help-btn" id="help50" onclick="useHelp('fifty')">
+          <span class="help-icon">5️⃣0️⃣</span>
+          <span>50:50</span>
+        </button>
+        <button class="help-btn" id="helpAudience" onclick="useHelp('audience')">
+          <span class="help-icon">👥</span>
+          <span>Público</span>
+        </button>
+        <button class="help-btn" id="helpCall" onclick="useHelp('call')">
+          <span class="help-icon">📞</span>
+          <span>Llamada</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Side panel -->
+  <div class="game-side">
+    <div class="prize-ladder" id="prizeLadder"></div>
+  </div>
+</div>
+
+<!-- ===== RESULT SCREEN ===== -->
+<div class="screen hidden" id="result">
+  <div id="resultContent"></div>
+</div>
+
+<!-- ===== HELP MODAL ===== -->
+<div class="modal-overlay hidden" id="helpModal">
+  <div class="modal-box">
+    <div class="modal-title" id="modalTitle"></div>
+    <div class="modal-content" id="modalContent"></div>
+    <div style="text-align:center;margin-top:24px;">
+      <button class="btn-gold" onclick="closeModal()" style="font-size:14px;padding:12px 28px;">ENTENDIDO</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== STARS =====
+(function createStars() {
+  const c = document.getElementById('stars');
+  for (let i = 0; i < 120; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2.5 + 0.5;
+    s.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${(Math.random()*4+2).toFixed(1)}s;animation-delay:${(Math.random()*4).toFixed(1)}s;`;
+    c.appendChild(s);
+  }
+})();
+
+// ===== DATA =====
+const texts = [
+  {
+    id: 0,
+    title: "El Sur",
+    author: "Jorge Luis Borges",
+    text: `Dahlmann tenía un gato grande y blanco que nadie quería. Era un animal arisco y solitario que sólo él podía acariciar. La tarde que lo recogió, callejero y hambriento, Dahlmann pensó que ese gato era como él mismo: nacido en un lugar que no era del todo el suyo, ajeno a todos los mundos que habitaba.
+
+Años atrás, Dahlmann había comprado una estancia en el Sur, en aquel territorio que sus abuelos habían conocido como la frontera. Él nunca había ido, pero la propiedad existía en su imaginación como un paraíso firme, como la forma más perfecta de la felicidad. Coleccionaba estampas de esa región: el ombú solitario en la llanura interminable, las casas bajas bajo el cielo abierto.
+
+Una noche, mientras leía, algo ocurrió: sintió en la frente el roce de algo frío y húmedo. Tardó en comprender. Era sangre. Una herida pequeña, producto del golpe contra el marco de una puerta, se infectó. La fiebre lo tuvo dos semanas en el hospital, en un estado de delirio y dolor.
+
+Cuando le dieron el alta, el médico le dijo que podría viajar al Sur a descansar. Dahlmann tomó el tren con una felicidad casi animal. Por primera vez en muchos años iba hacia el lugar que consideraba su verdadero hogar.`,
+    questions: [
+      {
+        tipo: "literal",
+        pregunta: "¿Qué tipo de animal tenía Dahlmann?",
+        opciones: ["Un perro marrón y viejo", "Un gato grande y blanco", "Un pájaro de plumaje oscuro", "Un gato negro y pequeño"],
+        correcta: 1,
+        explicacion: "El texto dice explícitamente: 'Dahlmann tenía un gato grande y blanco que nadie quería.' Esta información está directamente en el primer párrafo.",
+        tipoExplicacion: "Una pregunta **literal** tiene su respuesta explícita en el texto. Solo hay que localizar la información exacta tal como aparece escrita.",
+        label: "literal"
+      },
+      {
+        tipo: "inferencial",
+        pregunta: "¿Por qué Dahlmann siente una identificación especial con el gato?",
+        opciones: ["Porque ambos estaban enfermos", "Porque el gato era blanco como su cabello", "Porque ambos se sienten ajenos a los mundos que habitan", "Porque el gato le recordaba a su madre"],
+        correcta: 2,
+        explicacion: "El narrador dice que el gato era 'callejero y hambriento' y que Dahlmann pensó que 'ese gato era como él mismo: nacido en un lugar que no era del todo el suyo, ajeno a todos los mundos que habitaba.' La identificación se da por la sensación compartida de no pertenecer.",
+        tipoExplicacion: "Una pregunta **inferencial** requiere que conectes información del texto para llegar a una conclusión que no está directamente escrita, sino implícita.",
+        label: "inferencial"
+      },
+      {
+        tipo: "literal",
+        pregunta: "¿Cómo se lastimó Dahlmann la frente?",
+        opciones: ["En una pelea callejera con un desconocido", "Al caerse de un caballo en el campo", "Al golpearse contra el marco de una puerta", "En un accidente mientras viajaba en tren"],
+        correcta: 2,
+        explicacion: "El texto indica: 'Una herida pequeña, producto del golpe contra el marco de una puerta, se infectó.' La causa fue un golpe accidental.",
+        tipoExplicacion: "Pregunta **literal**: la respuesta está claramente expresada en el texto sin necesidad de interpretar.",
+        label: "literal"
+      },
+      {
+        tipo: "inferencial",
+        pregunta: "¿Qué representa la estancia del Sur para Dahlmann?",
+        opciones: ["Una carga económica difícil de mantener", "Un lugar ideal que existe principalmente en su imaginación", "El hogar de su infancia al que regresa frecuentemente", "Una herencia que nunca quiso recibir"],
+        correcta: 1,
+        explicacion: "Borges indica que Dahlmann nunca había ido a la estancia, pero que 'la propiedad existía en su imaginación como un paraíso firme'. Esto revela que el Sur es más un sueño o ideal que una realidad concreta.",
+        tipoExplicacion: "Pregunta **inferencial**: hay que ir más allá de lo literal e interpretar el significado de los elementos descritos.",
+        label: "inferencial"
+      },
+      {
+        tipo: "critico",
+        pregunta: "La construcción del Sur como 'paraíso' en la mente de Dahlmann es un recurso narrativo que el autor usa para:",
+        opciones: ["Mostrar que el personaje es irresponsable con sus finanzas", "Criticar la arquitectura rural argentina", "Explorar la tensión entre la realidad y el mundo imaginado o deseado", "Demostrar que el personaje tiene miedo a viajar"],
+        correcta: 2,
+        explicacion: "Borges construye el Sur como un espacio idealizado que contrasta con la realidad gris del protagonista. Este recurso es típico de la narrativa borgiana: el deseo de un lugar o identidad que no se posee plenamente. La idealización sirve para explorar temas filosóficos sobre la identidad y la ilusión.",
+        tipoExplicacion: "Una pregunta **crítico-intertextual** exige evaluar las decisiones del autor y relacionar el texto con técnicas literarias o contextos más amplios.",
+        label: "critico"
+      },
+      {
+        tipo: "inferencial",
+        pregunta: "¿Qué efecto produce en Dahlmann la noticia de que puede viajar al Sur?",
+        opciones: ["Ansiedad y nerviosismo por lo desconocido", "Indiferencia, pues ya no le interesaba", "Tristeza al recordar su enfermedad", "Una felicidad intensa, casi instintiva"],
+        correcta: 3,
+        explicacion: "El texto señala: 'Dahlmann tomó el tren con una felicidad casi animal.' El adjetivo 'animal' sugiere una alegría primaria, profunda y espontánea, no racional.",
+        tipoExplicacion: "Pregunta **inferencial**: la clave está en interpretar la expresión 'felicidad casi animal' para comprender el estado emocional del personaje.",
+        label: "inferencial"
+      }
+    ]
+  },
+  {
+    id: 1,
+    title: "La siesta del martes",
+    author: "Gabriel García Márquez",
+    text: `El tren salió de la ciénaga a las doce y diez. El calor comenzó en ese instante. Era un calor diferente al del resto del mundo, pegajoso y agobiante, que hacía sudar hasta a las piedras. La mujer vestida de negro apretó la mano a la niña, y la niña no habló. Iban sentadas en el último vagón, mirando ambas el paisaje polvoso.
+
+La mujer tenía el pelo liso, fino y negro, cuidadosamente peinado. Sus ojos eran serenos. El niño muerto se llamaba Carlos. Había sido ladrón, pero era buen hijo: cada semana le mandaba dinero a su madre. Ahora ella venía a poner flores en su tumba.
+
+En el pueblo, nadie abría las puertas durante la siesta. El calor era tan intenso que las lagartijas abrían la boca para respirar. La mujer y la niña llegaron al cementerio bajo ese sol sin misericordia. La mujer no lloraba. Caminaba con pasos firmes y seguros, con la cabeza levantada.
+
+Al salir del cementerio, la gente había salido de sus casas para verlas. Eran los curiosos de siempre, los que en los pueblos pequeños salen a mirar todo lo que es diferente. La mujer tomó la mano de la niña y caminó hacia la multitud sin mirarla, con la misma serenidad de siempre.`,
+    questions: [
+      {
+        tipo: "literal",
+        pregunta: "¿A qué hora salió el tren de la ciénaga?",
+        opciones: ["A las diez y media", "A las once en punto", "A las doce y diez", "A la una de la tarde"],
+        correcta: 2,
+        explicacion: "La primera oración del texto dice claramente: 'El tren salió de la ciénaga a las doce y diez.'",
+        tipoExplicacion: "Pregunta **literal**: la respuesta está textualmente en el primer enunciado de la narración.",
+        label: "literal"
+      },
+      {
+        tipo: "inferencial",
+        pregunta: "¿Cuál es el propósito del viaje de la mujer vestida de negro?",
+        opciones: ["Visitar a un familiar enfermo en el hospital", "Reclamar una herencia en el juzgado", "Llevar flores a la tumba de su hijo muerto", "Buscar trabajo en el pueblo vecino"],
+        correcta: 2,
+        explicacion: "El texto explica que su hijo Carlos había muerto y que 'ella venía a poner flores en su tumba.' El viaje tiene una clara motivación: un acto de amor materno hacia su hijo fallecido.",
+        tipoExplicacion: "Pregunta **inferencial**: aunque el motivo del viaje se menciona, hay que conectar varias partes del texto para comprenderlo en su totalidad.",
+        label: "inferencial"
+      },
+      {
+        tipo: "critico",
+        pregunta: "La descripción del calor como algo que 'hacía sudar hasta a las piedras' es un ejemplo de:",
+        opciones: ["Onomatopeya", "Hipérbole", "Antítesis", "Rima consonante"],
+        correcta: 1,
+        explicacion: "Decir que el calor hace sudar incluso a las piedras —seres inanimados— es una exageración literaria llamada **hipérbole**. García Márquez usa este recurso para enfatizar de forma dramática e impactante la intensidad del calor.",
+        tipoExplicacion: "Pregunta **crítico-intertextual**: exige identificar y nombrar recursos estilísticos del texto, relacionando el análisis literario con el contenido.",
+        label: "critico"
+      },
+      {
+        tipo: "inferencial",
+        pregunta: "¿Qué nos revela sobre el personaje del hijo el hecho de que mandaba dinero semanalmente a su madre?",
+        opciones: ["Que tenía un trabajo muy bien remunerado", "Que, pese a ser ladrón, tenía afecto y responsabilidad familiar", "Que era el hijo favorito de su madre", "Que robaba exclusivamente para pagar deudas"],
+        correcta: 1,
+        explicacion: "El texto establece una contradicción: el hijo 'había sido ladrón, pero era buen hijo.' Enviar dinero semanalmente a su madre muestra que tenía vínculos afectivos y sentido de responsabilidad familiar, lo que complejiza su figura moral.",
+        tipoExplicacion: "Pregunta **inferencial**: hay que interpretar la paradoja que presenta el autor para comprender la complejidad del personaje.",
+        label: "inferencial"
+      },
+      {
+        tipo: "literal",
+        pregunta: "¿Cómo caminaba la mujer al salir del cementerio?",
+        opciones: ["Con la cabeza agachada y paso tembloroso", "Con pasos firmes, la cabeza levantada y sin mirar a la multitud", "Corriendo para evitar a los curiosos", "Llorando y apoyándose en la niña"],
+        correcta: 1,
+        explicacion: "El texto dice: 'La mujer tomó la mano de la niña y caminó hacia la multitud sin mirarla, con la misma serenidad de siempre.' Y antes: 'Caminaba con pasos firmes y seguros, con la cabeza levantada.'",
+        tipoExplicacion: "Pregunta **literal**: la respuesta combina información de dos partes del texto, ambas explícitas.",
+        label: "literal"
+      },
+      {
+        tipo: "critico",
+        pregunta: "La actitud serena y dignificada de la madre ante la comunidad que mira con curiosidad puede interpretarse como:",
+        opciones: ["Una señal de que no amaba a su hijo", "Una demostración de orgullo y resistencia ante el juicio social", "Un signo de que ella también era delincuente", "Indiferencia total ante la muerte de su hijo"],
+        correcta: 1,
+        explicacion: "García Márquez describe a una madre que no se avergüenza ni se esconde, que camina con la cabeza levantada ante una comunidad que la juzga. Esto construye un retrato de dignidad humana frente al escrutinio social, uno de los temas centrales del cuento.",
+        tipoExplicacion: "Pregunta **crítico-intertextual**: requiere interpretar el mensaje ideológico o temático que el autor comunica a través de las acciones del personaje.",
+        label: "critico"
+      }
+    ]
+  }
+];
+
+const prizes = [
+  "$1.000", "$2.000", "$3.000", "$5.000", "$10.000",
+  "$20.000", "$50.000", "$100.000", "$200.000", "$500.000",
+  "$1.000.000", "$2.000.000"
+];
+const milestones = [4, 9]; // 0-indexed
+
+// ===== STATE =====
+let currentText = null;
+let questions = [];
+let currentQ = 0;
+let score = 0;
+let timerInterval = null;
+let timeLeft = 30;
+let helps = { fifty: true, audience: true, call: true };
+let answeredCorrect = 0;
+let currentHighest = -1;
+let helpUsedThisQ = false;
+
+// ===== NAVIGATION =====
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+}
+function showIntro() { stopTimer(); showScreen('intro'); }
+
+function showReading() {
+  currentText = texts[Math.floor(Math.random() * texts.length)];
+  document.getElementById('readingTitle').textContent = `"${currentText.title}"`;
+  document.getElementById('readingAuthor').textContent = `— ${currentText.author}`;
+  document.getElementById('readingText').innerHTML = currentText.text.split('\n\n').map(p => `<p style="margin-bottom:14px">${p.trim()}</p>`).join('');
+  showScreen('reading');
+}
+
+// ===== GAME START =====
+function startGame() {
+  questions = [...currentText.questions];
+  // Add repeated questions if less than 12
+  while (questions.length < 12) {
+    questions.push(...currentText.questions.slice(0, 12 - questions.length));
+  }
+  questions = questions.slice(0, 12);
+  currentQ = 0;
+  score = 0;
+  answeredCorrect = 0;
+  currentHighest = -1;
+  helps = { fifty: true, audience: true, call: true };
+  buildLadder();
+  showScreen('game');
+  loadQuestion();
+}
+
+function buildLadder() {
+  const el = document.getElementById('prizeLadder');
+  el.innerHTML = '<div class="ladder-title">💰 PREMIOS</div>';
+  for (let i = 11; i >= 0; i--) {
+    const div = document.createElement('div');
+    div.className = 'ladder-item' + (milestones.includes(i) ? ' milestone' : '');
+    div.id = `ladder${i}`;
+    div.innerHTML = `<span class="ladder-dot"></span><span>${prizes[i]}</span>`;
+    el.appendChild(div);
+  }
+  updateLadder();
+}
+function updateLadder() {
+  for (let i = 0; i < 12; i++) {
+    const el = document.getElementById(`ladder${i}`);
+    if (!el) continue;
+    el.className = 'ladder-item' + (milestones.includes(i) ? ' milestone' : '');
+    if (i === currentQ) el.classList.add('active');
+    else if (i < currentQ) el.classList.add('done');
+  }
+}
+
+// ===== QUESTION =====
+function loadQuestion() {
+  if (currentQ >= questions.length) { endGame(true); return; }
+  const q = questions[currentQ];
+  helpUsedThisQ = false;
+
+  // Reset UI
+  document.getElementById('questionNum').textContent = `Pregunta ${currentQ + 1} de ${questions.length}`;
+  document.getElementById('prizeDisplay').textContent = currentQ > 0 ? prizes[currentQ - 1] : '$0';
+  const badge = document.getElementById('qtBadge');
+  badge.textContent = q.tipo === 'literal' ? 'Literal' : q.tipo === 'inferencial' ? 'Inferencial' : 'Crítico-Intertextual';
+  badge.className = 'question-type-badge qt-' + (q.tipo === 'critico' ? 'critico' : q.tipo);
+  document.getElementById('questionText').textContent = q.pregunta;
+  document.getElementById('feedbackPanel').className = 'feedback-panel';
+
+  // Build options
+  const grid = document.getElementById('optionsGrid');
+  grid.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+  q.opciones.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.id = `opt${i}`;
+    btn.innerHTML = `<span class="option-letter">${letters[i]}</span><span>${opt}</span>`;
+    btn.onclick = () => selectAnswer(i);
+    grid.appendChild(btn);
+  });
+
+  // Reset helps UI
+  document.getElementById('help50').disabled = !helps.fifty;
+  document.getElementById('helpAudience').disabled = !helps.audience;
+  document.getElementById('helpCall').disabled = !helps.call;
+
+  updateLadder();
+  startTimer();
+}
+
+// ===== TIMER =====
+function startTimer() {
+  timeLeft = 30;
+  const arc = document.getElementById('timerArc');
+  const num = document.getElementById('timerNum');
+  const circumference = 151;
+  arc.style.stroke = 'var(--gold)';
+  arc.style.strokeDashoffset = 0;
+  num.textContent = 30;
+  num.className = 'timer-num';
+
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    num.textContent = timeLeft;
+    arc.style.strokeDashoffset = circumference * (1 - timeLeft / 30);
+    if (timeLeft <= 10) {
+      arc.style.stroke = 'var(--wrong)';
+      num.className = 'timer-num urgent';
+    }
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      timeExpired();
+    }
+  }, 1000);
+}
+function stopTimer() { clearInterval(timerInterval); }
+
+function timeExpired() {
+  disableOptions();
+  const q = questions[currentQ];
+  highlightCorrect(q.correcta);
+  showFeedback(false, q, -1);
+}
+
+// ===== ANSWER =====
+function selectAnswer(idx) {
+  stopTimer();
+  disableOptions();
+  const q = questions[currentQ];
+  const btn = document.getElementById(`opt${idx}`);
+  btn.classList.add('selected');
+
+  setTimeout(() => {
+    const correct = idx === q.correcta;
+    if (correct) {
+      btn.classList.add('correct');
+      answeredCorrect++;
+      currentHighest = currentQ;
+    } else {
+      btn.classList.add('wrong');
+      highlightCorrect(q.correcta);
+    }
+    showFeedback(correct, q, idx);
+    if (!correct) {
+      setTimeout(() => endGame(false), 3000);
+    }
+  }, 600);
+}
+
+function highlightCorrect(idx) {
+  document.getElementById(`opt${idx}`).classList.add('correct');
+}
+
+function disableOptions() {
+  document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+}
+
+function showFeedback(correct, q, chosenIdx) {
+  const panel = document.getElementById('feedbackPanel');
+  const header = document.getElementById('feedbackHeader');
+  const body = document.getElementById('feedbackBody');
+  const typeExplain = document.getElementById('feedbackTypeExplain');
+
+  if (correct) {
+    panel.className = 'feedback-panel show feedback-correct';
+    header.textContent = '✅ ¡Correcto! +' + prizes[currentQ];
+  } else if (chosenIdx === -1) {
+    panel.className = 'feedback-panel show feedback-wrong';
+    header.textContent = '⏱️ ¡Se acabó el tiempo!';
+  } else {
+    panel.className = 'feedback-panel show feedback-wrong';
+    header.textContent = '❌ Respuesta incorrecta';
+  }
+
+  body.textContent = q.explicacion;
+  typeExplain.innerHTML = `<strong>¿Qué tipo de pregunta es?</strong> ${q.tipoExplicacion}`;
+  document.getElementById('nextBtn').style.display = correct ? 'inline-block' : 'none';
+}
+
+function nextQuestion() {
+  currentQ++;
+  if (currentQ >= questions.length) { endGame(true); return; }
+  loadQuestion();
+}
+
+// ===== HELPS =====
+function useHelp(type) {
+  if (helpUsedThisQ) {
+    alert('Solo puedes usar una ayuda por pregunta.');
+    return;
+  }
+  const q = questions[currentQ];
+  helpUsedThisQ = true;
+
+  if (type === 'fifty') {
+    helps.fifty = false;
+    document.getElementById('help50').disabled = true;
+    // Remove 2 wrong answers
+    let wrong = [];
+    q.opciones.forEach((_, i) => { if (i !== q.correcta) wrong.push(i); });
+    wrong = wrong.sort(() => Math.random() - 0.5).slice(0, 2);
+    wrong.forEach(i => document.getElementById(`opt${i}`).classList.add('eliminated'));
+    openModal('🎯 50:50 Activado', 'Se han eliminado dos opciones incorrectas. Ahora tienes el 50% de probabilidad de acertar. ¡Usa tu razonamiento!');
+  } else if (type === 'audience') {
+    helps.audience = false;
+    document.getElementById('helpAudience').disabled = true;
+    // Generate audience percentages
+    const perc = [0, 0, 0, 0];
+    perc[q.correcta] = Math.floor(Math.random() * 20) + 55; // correct gets 55–74%
+    let remaining = 100 - perc[q.correcta];
+    const others = [0, 1, 2, 3].filter(i => i !== q.correcta);
+    others.forEach((i, idx) => {
+      if (idx === others.length - 1) perc[i] = remaining;
+      else {
+        const v = Math.floor(Math.random() * (remaining / 2));
+        perc[i] = v; remaining -= v;
+      }
+    });
+    const letters = ['A', 'B', 'C', 'D'];
+    let html = '<strong style="color:var(--gold-light)">El público respondería así:</strong><div class="audience-bar-wrap">';
+    perc.forEach((p, i) => {
+      html += `<div class="audience-bar-row">
+        <span class="audience-letter">${letters[i]}</span>
+        <div class="audience-bar-track">
+          <div class="audience-bar-fill ${i === q.correcta ? 'winner' : ''}" style="width:${p}%">${p}%</div>
+        </div>
+      </div>`;
+    });
+    html += '</div><p style="margin-top:10px;font-size:13px;color:#90A4AE">Recuerda: ¡el público no siempre tiene la razón, pero suele acertar!</p>';
+    openModal('👥 Ayuda del Público', html);
+  } else if (type === 'call') {
+    helps.call = false;
+    document.getElementById('helpCall').disabled = true;
+    const letters = ['A', 'B', 'C', 'D'];
+    const pistas = [
+      `"Hmm, es difícil... yo me inclinaría por la opción ${letters[q.correcta]}. Creo que tiene sentido con lo que leí."`,
+      `"Mira, no estoy 100% seguro, pero si tuviera que elegir diría ${letters[q.correcta]}. ¿No dice algo sobre eso el texto?"`,
+      `"Yo eliminaría algunas opciones y me quedaría con la ${letters[q.correcta]}. Tiene más coherencia con el texto."`,
+    ];
+    const msg = pistas[Math.floor(Math.random() * pistas.length)];
+    openModal('📞 Llamada a un experto', `<p style="color:#E0E0E0;font-style:italic;font-size:16px;margin-bottom:12px">${msg}</p><p style="color:#90A4AE;font-size:13px">La decisión final es tuya. Usa el razonamiento del texto para confirmar.</p>`);
+  }
+}
+
+// ===== MODAL =====
+function openModal(title, content) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalContent').innerHTML = content;
+  document.getElementById('helpModal').classList.remove('hidden');
+}
+function closeModal() {
+  document.getElementById('helpModal').classList.add('hidden');
+}
+
+// ===== END GAME =====
+function endGame(won) {
+  stopTimer();
+  const finalPrize = currentHighest >= 0 ? prizes[currentHighest] : '$0';
+  const pct = Math.round((answeredCorrect / questions.length) * 100);
+
+  let msg, emoji;
+  if (answeredCorrect >= 10) { msg = '¡Eres un genio de la lectura!'; emoji = '🏆'; }
+  else if (answeredCorrect >= 7) { msg = '¡Excelente comprensión lectora!'; emoji = '⭐'; }
+  else if (answeredCorrect >= 4) { msg = 'Buen intento, ¡sigue practicando!'; emoji = '📚'; }
+  else { msg = 'La lectura es el camino. ¡Vuelve a intentarlo!'; emoji = '💡'; }
+
+  // Count by type
+  const literalQ = questions.filter(q => q.tipo === 'literal');
+  const inferQ = questions.filter(q => q.tipo === 'inferencial');
+  const critQ = questions.filter(q => q.tipo === 'critico');
+
+  document.getElementById('resultContent').innerHTML = `
+    <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px;padding:20px 0;">
+      <div style="font-size:72px;filter:drop-shadow(0 0 20px rgba(255,215,0,0.6))">${emoji}</div>
+      <div class="result-title">${won ? '¡FELICITACIONES!' : 'FIN DEL JUEGO'}</div>
+      <p style="font-family:Cinzel,serif;font-size:clamp(16px,2.5vw,22px);color:var(--silver)">${msg}</p>
+      <div class="result-prize">${finalPrize}</div>
+      <p style="color:var(--silver);font-size:14px">Premio máximo alcanzado</p>
+      <div class="result-stats">
+        <div class="stat-card">
+          <span class="stat-num">${answeredCorrect}</span>
+          <span class="stat-label">Correctas</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">${questions.length - answeredCorrect}</span>
+          <span class="stat-label">Incorrectas</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">${pct}%</span>
+          <span class="stat-label">Precisión</span>
+        </div>
+      </div>
+      <div style="background:rgba(0,26,94,0.6);border:1px solid rgba(255,215,0,0.25);border-radius:14px;padding:20px 28px;max-width:420px;width:100%">
+        <div style="font-family:Cinzel,serif;font-size:13px;color:var(--gold);letter-spacing:2px;margin-bottom:14px;text-align:center">TIPOS DE PREGUNTAS</div>
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="color:var(--literal)">📌 Literal</span>
+            <span style="color:#fff">${literalQ.length} preguntas</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="color:var(--inferencial)">🔍 Inferencial</span>
+            <span style="color:#fff">${inferQ.length} preguntas</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="color:var(--critico)">🌐 Crítico-Intertextual</span>
+            <span style="color:#fff">${critQ.length} preguntas</span>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:8px">
+        <button class="btn-ghost" onclick="showIntro()">🏠 Inicio</button>
+        <button class="btn-gold" onclick="showReading()">🔄 JUGAR DE NUEVO</button>
+      </div>
+    </div>`;
+  showScreen('result');
+}
+</script>
+</body>
+</html>

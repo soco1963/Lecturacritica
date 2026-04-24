@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lectura Crítica 10-11 | Banco de Preguntas ICFES</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --azul-google: #4285F4;
+            --rojo-google: #EA4335;
+            --amarillo-google: #FBBC05;
+            --verde-google: #34A853;
+            --gris-claro: #F8F9FA;
+            --texto-oscuro: #202124;
+            --texto-secundario: #5f6368;
+            --borde-tarjeta: #dadce0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--gris-claro);
+            color: var(--texto-oscuro);
+            line-height: 1.6;
+            padding-bottom: 4rem;
+        }
+
+        /* HEADER */
+        header {
+            background: white;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 1px 2px 0 rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: default;
+        }
+
+        .logo span:nth-child(1) { color: var(--azul-google); }
+        .logo span:nth-child(2) { color: var(--rojo-google); }
+        .logo span:nth-child(3) { color: var(--amarillo-google); }
+        .logo span:nth-child(4) { color: var(--azul-google); }
+        .logo span:nth-child(5) { color: var(--verde-google); }
+        .logo span:nth-child(6) { color: var(--rojo-google); }
+
+        .score-container {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(66, 133, 244, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            color: var(--azul-google);
+            font-weight: 600;
+        }
+
+        /* CONTAINER */
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* CARD */
+        .card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid var(--borde-tarjeta);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.6s ease-out forwards;
+        }
+        
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+        }
+
+        .card-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--borde-tarjeta);
+            background: linear-gradient(to right, #f8f9fa, #ffffff);
+        }
+
+        .card-header h2 {
+            font-size: 1.25rem;
+            color: var(--texto-oscuro);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .badge-autor {
+            font-size: 0.875rem;
+            font-weight: 500;
+            background: rgba(234, 67, 53, 0.1);
+            color: var(--rojo-google);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .texto-lectura {
+            font-size: 1.05rem;
+            color: var(--texto-secundario);
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-left: 4px solid var(--azul-google);
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+        }
+
+        /* PREGUNTAS */
+        .pregunta-item {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--borde-tarjeta);
+        }
+
+        .pregunta-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .pregunta-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .badge-tipo {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.8rem;
+            border-radius: 9999px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .badge-literal { background: rgba(66, 133, 244, 0.1); color: var(--azul-google); }
+        .badge-inferencial { background: rgba(251, 188, 5, 0.15); color: #c48c00; }
+        .badge-critico { background: rgba(161, 66, 244, 0.1); color: #8e24aa; }
+
+        .pregunta-texto {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--texto-oscuro);
+            flex: 1;
+        }
+
+        .opciones-container {
+            display: grid;
+            gap: 0.75rem;
+            margin-top: 1rem;
+            margin-left: 1rem;
+        }
+
+        .opcion-btn {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            width: 100%;
+            text-align: left;
+            padding: 1rem 1.5rem;
+            background: white;
+            border: 2px solid var(--borde-tarjeta);
+            border-radius: 12px;
+            font-size: 1rem;
+            color: #3c4043;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+            font-weight: 500;
+        }
+
+        .opcion-btn:hover:not(:disabled) {
+            border-color: var(--azul-google);
+            background: rgba(66, 133, 244, 0.03);
+            transform: translateX(4px);
+        }
+
+        .opcion-letra {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: var(--gris-claro);
+            border-radius: 50%;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: inherit;
+        }
+
+        .opcion-btn:hover:not(:disabled) .opcion-letra {
+            background: var(--azul-google);
+            color: white;
+        }
+
+        /* ESTADOS DE RESPUESTA */
+        .opcion-btn.correcta {
+            border-color: var(--verde-google);
+            background: rgba(52, 168, 83, 0.05);
+            color: var(--texto-oscuro);
+        }
+
+        .opcion-btn.correcta .opcion-letra {
+            background: var(--verde-google);
+            color: white;
+        }
+
+        .opcion-btn.incorrecta {
+            border-color: var(--rojo-google);
+            background: rgba(234, 67, 53, 0.05);
+            color: var(--texto-oscuro);
+        }
+
+        .opcion-btn.incorrecta .opcion-letra {
+            background: var(--rojo-google);
+            color: white;
+        }
+
+        .opcion-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .feedback-box {
+            margin-top: 1.25rem;
+            padding: 1.25rem;
+            border-radius: 12px;
+            display: none;
+            animation: slideDown 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .feedback-box.show {
+            display: block;
+        }
+
+        .feedback-box.success {
+            background: rgba(52, 168, 83, 0.1);
+            border: 1px solid rgba(52, 168, 83, 0.2);
+            color: #1a5e2d;
+        }
+
+        .feedback-box.error {
+            background: rgba(234, 67, 53, 0.1);
+            border: 1px solid rgba(234, 67, 53, 0.2);
+            color: #a02019;
+        }
+
+        .feedback-titulo {
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 1.05rem;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* HERO SECTION */
+        .hero {
+            text-align: center;
+            padding: 4rem 1rem 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.75rem;
+            font-weight: 800;
+            color: var(--texto-oscuro);
+            margin-bottom: 1.25rem;
+            letter-spacing: -0.03em;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--texto-secundario);
+            max-width: 650px;
+            margin: 0 auto;
+        }
+        
+        .progress-bar-container {
+            width: 100%;
+            height: 4px;
+            background: #e0e0e0;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--azul-google), var(--verde-google));
+            width: 0%;
+            transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <span>L</span><span>e</span><span>c</span><span>t</span><span>u</span><span>r</span><span>a</span>
+            <span style="color:var(--texto-oscuro); font-weight: 600; margin-left:8px; letter-spacing: -0.02em;">Crítica 10-11</span>
+        </div>
+        <div class="score-container">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="7"></circle>
+                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+            </svg>
+            <span id="score">0 / 6</span> Pts
+        </div>
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progress"></div>
+        </div>
+    </header>
+
+    <div class="hero">
+        <h1>Entrenamiento Integral ICFES</h1>
+        <p>Potencia tus habilidades de lectura crítica enfrentando textos representativos de la literatura universal. Responde, aprende del feedback interactivo y mejora tu destreza interpretativa.</p>
+    </div>
+
+    <main class="container" id="contenedor-textos">
+        <!-- Textos generados vía JS -->
+    </main>
+
+    <script>
+        // Data model
+        const datos = [
+            {
+                id: 1,
+                titulo: "Don Quijote de la Mancha",
+                autor: "Miguel de Cervantes Saavedra",
+                texto: "En un lugar de la Mancha, de cuyo nombre no quiero acordarme, no ha mucho tiempo que vivía un hidalgo de los de lanza en astillero, adarga antigua, rocín flaco y galgo corredor. Una olla de algo más vaca que carnero, salpicón las más noches, duelos y quebrantos los sábados, lantejas los viernes, algún palomino de añadidura los domingos, consumían las tres partes de su hacienda... Es, pues, de saber, que este sobredicho hidalgo, los ratos que estaba ocioso (que eran los más del año) se daba a leer libros de caballerías con tanta afición y gusto, que olvidó casi de todo punto el ejercicio de la caza, y aun la administración de su hacienda.",
+                preguntas: [
+                    {
+                        id: "q1",
+                        tipo: "literal",
+                        clase: "literal",
+                        pregunta: "¿Qué animales se mencionan explícitamente como parte de las posesiones o dieta del hidalgo según el texto?",
+                        opciones: [
+                            { letra: "A", texto: "Un rocín, un galgo, y ocasionalmente un palomino.", correcta: true, feedback: "El texto enumera claramente al 'rocín flaco y galgo corredor' entre sus bienes, y señala que consumía 'algún palomino de añadidura los domingos'." },
+                            { letra: "B", texto: "Un caballo de pura sangre y un perro guardián.", correcta: false, feedback: "El texto es explícito: nombra a un 'rocín flaco' (no un caballo pura sangre) y un 'galgo corredor' (un perro de caza, no guardián)." },
+                            { letra: "C", texto: "Vacas, carneros, y caballos de caza.", correcta: false, feedback: "La vaca y el carnero se mencionan estrictamente como ingredientes de su comida ('olla de algo más vaca que carnero'), no como posesiones de ganado vivo." },
+                            { letra: "D", texto: "Solo aves de corral que consumía los domingos.", correcta: false, feedback: "Es incompleta, ya que ignora al galgo y al rocín que el texto menciona explícitamente al inicio." }
+                        ]
+                    },
+                    {
+                        id: "q2",
+                        tipo: "inferencial",
+                        clase: "inferencial",
+                        pregunta: "A partir de la dieta y las ocupaciones del hidalgo, se puede deducir que su condición socioeconómica era:",
+                        opciones: [
+                            { letra: "A", texto: "De opulencia aristocrática, pues no trabajaba en todo el año.", correcta: false, feedback: "La dieta sencilla descrita (lantejas, salpicón) y el caballo viejo ('rocín flaco') no son característicos de una gran opulencia aristocrática." },
+                            { letra: "B", texto: "Inestable, dependiendo de las limosnas y caridad cristiana.", correcta: false, feedback: "El texto manifiesta que él tenía una 'hacienda', lo que implica posesiones, no vivía de la caridad ni limosnas." },
+                            { letra: "C", texto: "Modesta pero autosuficiente, perteneciente a una nobleza rural venida a menos.", correcta: true, feedback: "Un hidalgo es un noble de la escala más baja. Tenía recursos (una hacienda, armas antiguas) que le permitían ociosidad constante, pero su comida era sencilla, revelando una economía limitada o en decadencia." },
+                            { letra: "D", texto: "De miseria absoluta, reflejada en su extrema delgadez y la de sus animales.", correcta: false, feedback: "Aunque el rocín era flaco, el hidalgo consumía carne casi todos los días, lo que en esa época significaba alejarse de la miseria absoluta." }
+                        ]
+                    },
+                    {
+                        id: "q3",
+                        tipo: "crítico-intertextual",
+                        clase: "critico",
+                        pregunta: "El hecho de que el protagonista abandone 'la administración de su hacienda' por leer libros de caballerías cumple la función de:",
+                        opciones: [
+                            { letra: "A", texto: "Promover un modelo pedagógico de inmersión total en la literatura.", correcta: false, feedback: "Cervantes no intenta instaurar un modelo pedagógico ni motivar el abandono de deberes, más bien construye una parodia." },
+                            { letra: "B", texto: "Criticar los ideales mercantilistas que empezaban a florecer en España.", correcta: false, feedback: "La preocupación central del Quijote no es formular una crítica económica a nuevas formas de mercado, sino abordar la literatura misma." },
+                            { letra: "C", texto: "Parodiar el excesivo peso que el idealismo heroico y la ficción ejercían sobre la razón humana.", correcta: true, feedback: "Cervantes utiliza este abandono irracional de la vida material (su hacienda) hacia un mundo ilusorio para instaurar la sátira principal contra el idealismo ciego de las novelas de caballería." },
+                            { letra: "D", texto: "Justificar históricamente el decaimiento de la nobleza guerrera en el Siglo de Oro.", correcta: false, feedback: "Esta inferencia sociológica va más allá de la intención paródica e intertextual de la obra con el género caballeresco." }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 2,
+                titulo: "La Odisea (Canto I)",
+                autor: "Homero",
+                texto: "Háblame, Musa, de aquel varón de multiforme ingenio que, después de destruir la sacra ciudad de Troya, anduvo peregrinando larguísimo tiempo, vio las poblaciones y conoció las costumbres de muchos hombres y padeció en su ánimo gran número de trabajos en su navegación por el ponto, en cuanto procuraba salvar su vida y la vuelta de sus compañeros a la patria. Mas ni aun así pudo librarlos, como deseaba, y todos perecieron por sus propias locuras. ¡Insensatos! Comiéronse las vacas del Sol, hijo de Hiperión; el cual no permitió que les llegara el día del regreso.",
+                preguntas: [
+                    {
+                        id: "q4",
+                        tipo: "literal",
+                        clase: "literal",
+                        pregunta: "¿Por qué los compañeros del protagonista perdieron definitivamente la oportunidad de regresar a su patria?",
+                        opciones: [
+                            { letra: "A", texto: "Por una maldición recibida tras destruir la ciudad de Troya.", correcta: false, feedback: "El texto afirma que destruyeron Troya, pero la causa de que los compañeros no regresaran se menciona una línea después." },
+                            { letra: "B", texto: "Porque fueron consumidos por las tormentas del ponto.", correcta: false, feedback: "El protagonista sufrió navegando por el ponto (mar), pero esta no es la causa literal expuesta sobre el destino fatal de los compañeros." },
+                            { letra: "C", texto: "Porque en su gran insensatez devoraron las reses que pertenecían al dios Sol.", correcta: true, feedback: "Es correcto, el texto dice claramente: '¡Insensatos! Comiéronse las vacas del Sol... el cual no permitió que les llegara el día del regreso'." },
+                            { letra: "D", texto: "Por su cobardía y falta de apoyo al varón de multiforme ingenio.", correcta: false, feedback: "El fragmento califica el acto como locura o insensatez, no como falta de valentía." }
+                        ]
+                    },
+                    {
+                        id: "q5",
+                        tipo: "inferencial",
+                        clase: "inferencial",
+                        pregunta: "La frase 'varón de multiforme ingenio' caracteriza al protagonista principalmente por:",
+                        opciones: [
+                            { letra: "A", texto: "Su legendaria fuerza física que lo distinguía del resto de los griegos.", correcta: false, feedback: "La expresión alude a la destreza mental e inventiva (ingenio), no a los atributos físicos." },
+                            { letra: "B", texto: "Su profunda capacidad argumentativa para perdonar las faltas de sus hombres.", correcta: false, feedback: "Él procuró salvarlos pero la expresión 'multiforme ingenio' no se refiere a la clemencia." },
+                            { letra: "C", texto: "Su extraordinaria habilidad para adoptar múltiples oficios manuales.", correcta: false, feedback: "El 'ingenio' no alude a trabajos obreros o manuales concretos en este contexto mítico." },
+                            { letra: "D", texto: "Su sobresaliente astucia mental, versatilidad y recursos intelectuales de supervivencia.", correcta: true, feedback: "El término 'multiforme ingenio' (polytropos) es el epíteto clásico para resaltar la principal virtud de Odiseo: ser un estratega, versátil, lleno de ardides y astucia." }
+                        ]
+                    },
+                    {
+                        id: "q6",
+                        tipo: "crítico-intertextual",
+                        clase: "critico",
+                        pregunta: "La invocación inicial a una 'Musa' refleja una de las características clave de la épica clásica, ya que:",
+                        opciones: [
+                            { letra: "A", texto: "Evidencia que, para los griegos, el canto poético y el conocimiento de proezas pasadas eran inspiración o revelación divina.", correcta: true, feedback: "La convención épica implica que el poeta (el aedo) reconoce sus limitaciones mortales y ruega a la diosa (la Musa) que le inspire y cuente todo lo que los dioses conocen." },
+                            { letra: "B", texto: "Busca convencer a los lectores contemporáneos de la superioridad artística de Homero.", correcta: false, feedback: "No es una autopromoción literaria moderna, sino un rito necesario en la narración oral de la antigüedad." },
+                            { letra: "C", texto: "Demuestra la completa resignación y pasividad del héroe humano frente a los castigos del Olimpo.", correcta: false, feedback: "La invocación habla de la obra poética, no determina la pasividad del héroe (de hecho, afirma que él hizo mucho para salvarse)." },
+                            { letra: "D", texto: "Expone la costumbre antigua de memorizar libros sagrados estrictamente religiosos.", correcta: false, feedback: "La Odisea no es un texto sagrado dictado tipo Biblia, sino una recitación épica compartida que usaba a la Musa como depositaria de la memoria." }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        let score = 0;
+        let totalPreguntas = 0;
+        let respondidas = 0;
+
+        // Count total questions
+        datos.forEach(d => totalPreguntas += d.preguntas.length);
+
+        function actualizarProgreso() {
+            document.getElementById('score').innerText = `${score} / ${totalPreguntas}`;
+            const porcentaje = (respondidas / totalPreguntas) * 100;
+            document.getElementById('progress').style.width = `${porcentaje}%`;
+            
+            if (respondidas === totalPreguntas) {
+                setTimeout(() => {
+                    const mensaje = score === totalPreguntas ? 
+                        "¡Perfección absoluta! Tu lectura crítica es sobresaliente." : 
+                        `Excelente esfuerzo. Lograste ${score} de ${totalPreguntas} puntos correctos.`;
+                    alert(mensaje);
+                }, 600);
+            }
+        }
+
+        // Must be in global scope for inline handlers
+        window.manejarRespuesta = function(preguntaId, opcionIndex, botonSeleccionado, opcionesArrayStr) {
+            // Options are passed as JSON string
+            const opcionesArray = typeof opcionesArrayStr === "string" ? JSON.parse(opcionesArrayStr) : opcionesArrayStr;
+            const contenedor = botonSeleccionado.closest('.opciones-container');
+            const botones = contenedor.querySelectorAll('.opcion-btn');
+            
+            // Disable all buttons to prevent multiple answers
+            botones.forEach(btn => btn.disabled = true);
+
+            const opcion = opcionesArray[opcionIndex];
+            const feedbackBox = document.getElementById(`feedback-${preguntaId}`);
+            
+            if (opcion.correcta) {
+                botonSeleccionado.classList.add('correcta');
+                feedbackBox.className = 'feedback-box success show';
+                feedbackBox.innerHTML = `
+                    <div class="feedback-titulo">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Respuesta Correcta
+                    </div>
+                    ${opcion.feedback}
+                `;
+                score++;
+            } else {
+                botonSeleccionado.classList.add('incorrecta');
+                feedbackBox.className = 'feedback-box error show';
+                feedbackBox.innerHTML = `
+                    <div class="feedback-titulo">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                        Respuesta Incorrecta
+                    </div>
+                    ${opcion.feedback}
+                `;
+                
+                // Highlight the correct one
+                const correctaIndex = opcionesArray.findIndex(o => o.correcta);
+                botones[correctaIndex].classList.add('correcta');
+            }
+
+            respondidas++;
+            actualizarProgreso();
+        }
+
+        function renderizar() {
+            const contenedor = document.getElementById('contenedor-textos');
+            contenedor.innerHTML = '';
+
+            datos.forEach((lectura, i) => {
+                const card = document.createElement('article');
+                card.className = 'card';
+                card.style.animationDelay = `${i * 0.15}s`;
+                
+                let preguntasHtml = '';
+                lectura.preguntas.forEach((p, j) => {
+                    let opcionesHtml = '';
+                    // Serialize options to pass to handler securely without quotes issues
+                    const jsonOptions = JSON.stringify(p.opciones).replace(/'/g, "&#39;");
+
+                    p.opciones.forEach((opt, k) => {
+                        const optId = `btn-${p.id}-${k}`;
+                        opcionesHtml += `
+                            <button id="${optId}" class="opcion-btn" onclick='manejarRespuesta("${p.id}", ${k}, this, ${jsonOptions})'>
+                                <span class="opcion-letra">${opt.letra}</span>
+                                <span>${opt.texto}</span>
+                            </button>
+                        `;
+                    });
+
+                    preguntasHtml += `
+                        <div class="pregunta-item">
+                            <div class="pregunta-header">
+                                <span class="badge-tipo badge-${p.clase}">${p.tipo}</span>
+                            </div>
+                            <h3 class="pregunta-texto">${j+1}. ${p.pregunta}</h3>
+                            <div class="opciones-container">
+                                ${opcionesHtml}
+                            </div>
+                            <div id="feedback-${p.id}" class="feedback-box"></div>
+                        </div>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div class="card-header">
+                        <h2>
+                            <span>Texto ${i+1}: <span style="font-weight:700;">${lectura.titulo}</span></span>
+                            <span class="badge-autor">${lectura.autor}</span>
+                        </h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="texto-lectura">
+                            "${lectura.texto}"
+                        </div>
+                        <div class="preguntas-wrapper">
+                            ${preguntasHtml}
+                        </div>
+                    </div>
+                `;
+                
+                contenedor.appendChild(card);
+            });
+            
+            document.getElementById('score').innerText = `0 / ${totalPreguntas}`;
+        }
+
+        // Init
+        renderizar();
+    </script>
+</body>
+</html>
